@@ -7,11 +7,11 @@ The site is a folder of plain text files. GitHub stores them and turns them into
 ## Part 1. One-time setup (about 15 minutes)
 
 **1. Create a GitHub account**
-Go to github.com/signup. The free plan is enough. Your username becomes part of the site address, so pick something professional. For example, the username `amaljoseph` gives you `https://amaljoseph.github.io`.
+Go to github.com/signup. The free plan is enough. Your username becomes part of the site address, so pick something professional. For example, the username `amaljoseph-research` gives you `https://amaljoseph-research.github.io`.
 
 **2. Create the repository (the site's folder on GitHub)**
 - Click the **+** at the top right, then **New repository**.
-- Repository name: type your username followed by `.github.io`, exactly. For example `amaljoseph.github.io`.
+- Repository name: type your username followed by `.github.io`, exactly. For example `amaljoseph-research.github.io`.
 - Choose **Public**. Leave every other box unticked.
 - Click **Create repository**.
 
@@ -33,7 +33,7 @@ Go to github.com/signup. The free plan is enough. Your username becomes part of 
 
 **6. Tell the site its own address**
 - Open `site.yml`, click the pencil icon, and fill in the url line, for example:
-  `url: "https://amaljoseph.github.io"`
+  `url: "https://amaljoseph-research.github.io"`
 - Click **Commit changes**. This turns on the sitemap that Google uses to find your pages.
 
 ---
