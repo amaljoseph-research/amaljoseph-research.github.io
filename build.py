@@ -161,6 +161,13 @@ def build():
         shutil.rmtree(OUT)
     OUT.mkdir()
     shutil.copytree(ROOT / "static", OUT / "static")
+    # Files in public/ are copied to the top of the site as they are
+    # (for example Google Search Console verification files).
+    public = ROOT / "public"
+    if public.exists():
+        for f in public.iterdir():
+            if f.is_file():
+                shutil.copy(f, OUT / f.name)
     # GitHub Pages: serve files as they are, and use the custom domain if set.
     (OUT / ".nojekyll").write_text("")
     if config.get("custom_domain"):
