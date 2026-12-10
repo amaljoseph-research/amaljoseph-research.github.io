@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "macros.html" import report_card %}
+{% set active = 'reports' %}
+{% block main %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">{{ reports|length }} independent reports</p>
+    <h1>Research Reports</h1>
+    <p class="page-lede">{{ site.reports_intro }}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="cards">
+      {% for r in reports %}{{ report_card(r, link) }}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

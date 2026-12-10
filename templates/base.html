@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page_title %}{{ page_title }} | {{ site.title }}{% else %}{{ site.title }} | {{ site.tagline }}{% endif %}</title>
+<meta name="description" content="{{ description }}">
+<meta name="author" content="{{ site.author }}">
+{% if canonical %}<link rel="canonical" href="{{ canonical }}">{% endif %}
+<meta property="og:title" content="{{ page_title or site.title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:type" content="{{ og_type or 'website' }}">
+<meta property="og:site_name" content="{{ site.title }}">
+{% if canonical %}<meta property="og:url" content="{{ canonical }}">{% endif %}
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="{{ root }}static/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ root }}feed.xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/newsreader@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/newsreader@5/wght-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css">
+<link rel="stylesheet" href="{{ root }}static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="wordmark" href="{{ link('') }}">
+      <span class="wordmark-name">{{ site.title }}</span>
+      <span class="wordmark-tag">{{ site.tagline }}</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="nav" aria-label="Main">
+      <a href="{{ link('analysis/') }}"{% if active == 'analysis' %} aria-current="page"{% endif %}>Analysis</a>
+      <a href="{{ link('reports/') }}"{% if active == 'reports' %} aria-current="page"{% endif %}>Reports</a>
+      <a href="{{ link('about/') }}"{% if active == 'about' %} aria-current="page"{% endif %}>About</a>
+      <a href="{{ link('contact/') }}"{% if active == 'contact' %} aria-current="page"{% endif %}>Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-name">{{ site.title }}</p>
+      <p class="footer-desc">{{ site.description }}</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+      <li><a href="{{ site.linkedin }}" rel="noopener">LinkedIn</a></li>
+      <li><a href="{{ root }}feed.xml">RSS feed</a></li>
+    </ul>
+  </div>
+  <div class="wrap footer-base">
+    <p>&copy; {{ year }} {{ site.author }}. All analysis is independent and represents the author's own views.</p>
+  </div>
+</footer>
+<script src="{{ root }}static/main.js" defer></script>
+</body>
+</html>

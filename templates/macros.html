@@ -1,0 +1,17 @@
+{% macro article_row(a, link) %}
+<article class="row">
+  <p class="kicker">{% if a.topic %}<span>{{ a.topic }}</span>{% endif %}<time datetime="{{ a.date }}">{{ a.date|day }}</time></p>
+  <h3 class="row-title"><a href="{{ link('analysis/' ~ a.slug ~ '/') }}">{{ a.title }}</a></h3>
+  {% if a.summary %}<p class="row-summary">{{ a.summary }}</p>{% endif %}
+  <p class="row-meta">{{ a.read_minutes }} min read</p>
+</article>
+{% endmacro %}
+
+{% macro report_card(r, link) %}
+<article class="card">
+  <p class="kicker">{% if r.topic %}<span>{{ r.topic }}</span>{% endif %}<time datetime="{{ r.date }}">{{ r.date|month }}</time></p>
+  <h3 class="card-title"><a href="{{ link('reports/' ~ r.slug ~ '/') }}">{{ r.title }}</a></h3>
+  {% if r.summary %}<p class="card-summary">{{ r.summary }}</p>{% endif %}
+  {% if r.pages %}<p class="card-meta">{{ r.pages }} pages &middot; PDF</p>{% endif %}
+</article>
+{% endmacro %}

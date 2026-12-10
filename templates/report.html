@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% set active = 'reports' %}
+{% block main %}
+<article class="report">
+  <header class="report-head">
+    <div class="wrap report-head-inner">
+      <div>
+        <p class="kicker">{% if item.topic %}<span>{{ item.topic }}</span>{% endif %}Independent policy report</p>
+        <h1 class="post-title">{{ item.title }}</h1>
+        {% if item.subtitle %}<p class="post-subtitle">{{ item.subtitle }}</p>{% endif %}
+        <div class="prose report-summary">
+          {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
+          {{ item.body_html|safe }}
+        </div>
+      </div>
+      <aside class="facts" aria-label="Report details">
+        <dl>
+          <dt>Author</dt><dd>{{ site.author }}</dd>
+          <dt>Published</dt><dd><time datetime="{{ item.date }}">{{ item.date|month }}</time></dd>
+          {% if item.pages %}<dt>Length</dt><dd>{{ item.pages }} pages</dd>{% endif %}
+          <dt>Format</dt><dd>PDF</dd>
+        </dl>
+        {% if item.pdf_links %}
+        <a class="btn btn-solid btn-block" href="{{ item.pdf_links.view }}" rel="noopener">Open the full report</a>
+        <a class="btn btn-line btn-block" href="{{ item.pdf_links.download }}" rel="noopener">Download PDF</a>
+        {% endif %}
+        <span class="share share-stack" data-title="{{ item.title }}">
+          <span class="share-label">Share</span>
+          <a data-share="linkedin" href="#" rel="noopener">LinkedIn</a>
+          <a data-share="x" href="#" rel="noopener">X</a>
+          <a data-share="whatsapp" href="#" rel="noopener">WhatsApp</a>
+          <button type="button" data-share="copy">Copy link</button>
+        </span>
+      </aside>
+    </div>
+  </header>
+  {% if item.pdf_links %}
+  <section class="reader">
+    <div class="wrap">
+      <h2 class="reader-title">Read the report</h2>
+      <div class="reader-frame">
+        <iframe src="{{ item.pdf_links.preview }}" title="{{ item.title }} (PDF)" loading="lazy" allow="autoplay"></iframe>
+      </div>
+      <p class="reader-note">If the preview does not load, <a href="{{ item.pdf_links.view }}" rel="noopener">open the PDF in a new tab</a>.</p>
+    </div>
+  </section>
+  {% endif %}
+</article>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "macros.html" import article_row, report_card %}
+{% block main %}
+<section class="hero">
+  <div class="wrap hero-inner">
+    <p class="eyebrow">Independent research</p>
+    <h1 class="hero-title">Security, strategy and governance, examined on the evidence.</h1>
+    <p class="hero-lede">{{ site.description }}</p>
+    <div class="hero-actions">
+      <a class="btn btn-solid" href="{{ link('reports/') }}">Browse the reports</a>
+      <a class="btn btn-line" href="{{ link('analysis/') }}">Read the analysis</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Latest analysis</h2>
+      <a class="more" href="{{ link('analysis/') }}">All analysis</a>
+    </div>
+    <div class="rows">
+      {% for a in articles[:4] %}{{ article_row(a, link) }}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Research reports</h2>
+      <a class="more" href="{{ link('reports/') }}">All {{ reports|length }} reports</a>
+    </div>
+    <div class="cards">
+      {% for r in reports[:6] %}{{ report_card(r, link) }}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section about-strip">
+  <div class="wrap about-strip-inner">
+    <h2>About the author</h2>
+    <div>
+      <p>Amal Joseph is an independent policy and strategic affairs analyst. He holds an M.A. in Defence and Strategic Studies and graduated as a University Rank Holder (4th rank).</p>
+      <a class="more more-light" href="{{ link('about/') }}">More about Amal</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

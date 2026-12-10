@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "macros.html" import article_row %}
+{% set active = 'analysis' %}
+{% block main %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Analysis</p>
+    <h1>Analysis</h1>
+    <p class="page-lede">{{ site.analysis_intro }}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="rows">
+      {% for a in articles %}{{ article_row(a, link) }}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
