@@ -98,7 +98,7 @@ def load(kind):
         item["read_minutes"] = max(1, math.ceil(words / 220))
         item["kind"] = kind
         items.append(item)
-    items.sort(key=lambda i: i["date"], reverse=True)
+    items.sort(key=lambda i: (i["date"], str(i.get("linkedin_id", ""))), reverse=True)
     return items
 
 
@@ -175,6 +175,7 @@ def build():
 
     articles = load("articles")
     reports = load("reports")
+    briefs = load("briefs")
     for item in articles + reports:
         item["pdf_links"] = drive_links(item.get("pdf_drive_id"))
 
@@ -184,7 +185,7 @@ def build():
         pages[path.stem] = {**meta, "body_html": render_body(body)}
 
     urls = []
-    urls.append(write("", "home.html", articles=articles, reports=reports,
+    urls.append(write("", "home.html", articles=articles, reports=reports, briefs=briefs,
                       page_title=None, description=config["description"]))
     urls.append(write("analysis/", "articles.html", articles=articles,
                       page_title="Analysis", description=config["analysis_intro"]))
@@ -193,6 +194,14 @@ def build():
         urls.append(write(f"analysis/{a['slug']}/", "article.html", item=a, others=others,
                           page_title=a["title"], description=strip_tags(a.get("summary", "")),
                           og_type="article"))
+    urls.append(write("briefs/", "briefs.html", briefs=briefs,
+                      page_title="Briefs", description=config.get("briefs_intro", "")))
+    for b in briefs:
+        if b.get("linkedin_id"):
+            b["linkedin_url"] = f"https://www.linkedin.com/feed/update/urn:li:activity:{b['linkedin_id']}/"
+        urls.append(write(f"briefs/{b['slug']}/", "brief.html", item=b,
+                          page_title=b["title"], description=strip_tags(b.get("summary", "")),
+                          og_type="article", og_image=b.get("image")))
     urls.append(write("reports/", "reports.html", reports=reports,
                       page_title="Research Reports", description=config["reports_intro"]))
     for r in reports:
@@ -209,7 +218,7 @@ def build():
                                              description="", canonical="")
     (OUT / "404.html").write_text(nf, encoding="utf-8")
 
-    write_feed(articles + reports)
+    write_feed(articles + reports + briefs)
     write_sitemap(urls)
     print(f"Built {len(articles)} articles, {len(reports)} reports, {len(pages)} pages into _site/")
 
@@ -219,7 +228,7 @@ def write_feed(items):
     base = SITE_URL or ""
     entries = []
     for i in items:
-        section = "analysis" if i["kind"] == "articles" else "reports"
+        section = {"articles": "analysis", "reports": "reports", "briefs": "briefs"}[i["kind"]]
         url = f"{base}/{section}/{i['slug']}/"
         pub = dt.datetime.combine(i["date"], dt.time(9, 0)).strftime("%a, %d %b %Y %H:%M:%S +0530")
         entries.append(
