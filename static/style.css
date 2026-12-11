@@ -40,7 +40,9 @@ a:hover { color: var(--ink); }
 /* Masthead */
 .masthead { border-top: 4px solid var(--gold); background: var(--paper); border-bottom: 1px solid var(--rule); position: relative; z-index: 5; }
 .masthead-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 22px; padding-bottom: 20px; }
-.wordmark { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; line-height: 1.1; }
+.wordmark { text-decoration: none; color: var(--ink); display: flex; align-items: center; gap: 14px; line-height: 1.1; }
+.wordmark-logo { width: 70px; height: 60px; flex: none; }
+.wordmark-text { display: flex; flex-direction: column; }
 .wordmark-name { font-family: var(--serif); font-size: 30px; font-weight: 600; letter-spacing: -0.01em; }
 .wordmark-tag { font-size: 11.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-top: 6px; font-weight: 500; }
 .nav { display: flex; gap: 30px; }
@@ -177,6 +179,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; color: var(--ink); let
   .wrap { padding: 0 20px; }
   .masthead-inner { padding-top: 16px; padding-bottom: 14px; }
   .wordmark-name { font-size: 25px; }
+  .wordmark-logo { width: 52px; height: 45px; }
+  .wordmark-tag { font-size: 10px; letter-spacing: 0.12em; }
+  .wordmark-name { font-size: 22px; }
+  .wordmark { gap: 10px; }
   .nav-toggle { display: inline-block; font: inherit; font-size: 14px; font-weight: 500; background: none; border: 1.5px solid var(--ink); padding: 7px 14px; color: var(--ink); cursor: pointer; }
   .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); border-bottom: 1px solid var(--rule); flex-direction: column; gap: 0; padding: 8px 20px 16px; }
   .nav.open { display: flex; }
