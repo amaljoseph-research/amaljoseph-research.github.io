@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "macros.html" import brief_card %}
+{% set active = 'briefs' %}
+{% block main %}
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Commentary</p>
+    <h1>Briefs</h1>
+    <p class="page-lede">{{ site.briefs_intro }}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="brief-grid">
+      {% for b in briefs %}{{ brief_card(b, link, root) }}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% set active = 'briefs' %}
+{% block main %}
+<article class="post">
+  <header class="post-head wrap-narrow">
+    <p class="kicker">{% if item.topic %}<span>{{ item.topic }}</span>{% endif %}Brief &middot; <time datetime="{{ item.date }}">{{ item.date|day }}</time></p>
+    <h1 class="post-title">{{ item.title }}</h1>
+    {% if item.subtitle %}<p class="post-subtitle">{{ item.subtitle }}</p>{% endif %}
+    <p class="byline">By <a href="{{ link('about/') }}">{{ site.author }}</a> <span aria-hidden="true">&middot;</span> {{ item.read_minutes }} min read</p>
+  </header>
+  <div class="prose wrap-narrow">
+    {{ item.body_html|safe }}
+  </div>
+  {% if item.image %}
+  <figure class="brief-figure wrap-narrow">
+    <a href="{{ root }}{{ item.image }}"><img src="{{ root }}{{ item.image }}" alt="{{ item.image_alt or item.title }}" loading="lazy"></a>
+    <figcaption>Visual summary. Select the image to view it full size.</figcaption>
+  </figure>
+  {% endif %}
+  <footer class="post-foot wrap-narrow">
+    <div class="post-tools">
+      {% if item.linkedin_url %}<a class="btn btn-line" href="{{ item.linkedin_url }}" rel="noopener">View the discussion on LinkedIn</a>{% endif %}
+      <span class="share" data-title="{{ item.title }}">
+        <span class="share-label">Share</span>
+        <a data-share="linkedin" href="#" rel="noopener">LinkedIn</a>
+        <a data-share="x" href="#" rel="noopener">X</a>
+        <a data-share="whatsapp" href="#" rel="noopener">WhatsApp</a>
+        <button type="button" data-share="copy">Copy link</button>
+      </span>
+    </div>
+    <div class="author-box">
+      <p><strong>Amal Joseph</strong> is an independent policy and strategic affairs analyst. <a href="{{ link('about/') }}">About the author</a></p>
+    </div>
+  </footer>
+</article>
+{% endblock %}

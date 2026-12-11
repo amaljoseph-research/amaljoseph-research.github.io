@@ -15,3 +15,13 @@
   {% if r.pages %}<p class="card-meta">{{ r.pages }} pages &middot; PDF</p>{% endif %}
 </article>
 {% endmacro %}
+
+{% macro brief_card(b, link, root) %}
+<article class="brief-card">
+  <a class="brief-thumb{% if not b.image %} brief-thumb-empty{% endif %}" href="{{ link('briefs/' ~ b.slug ~ '/') }}" tabindex="-1" aria-hidden="true">
+    {% if b.image %}<img src="{{ root }}{{ b.image }}" alt="" loading="lazy">{% else %}<span>{{ b.topic or 'Brief' }}</span>{% endif %}
+  </a>
+  <p class="kicker">{% if b.topic %}<span>{{ b.topic }}</span>{% endif %}<time datetime="{{ b.date }}">{{ b.date|day }}</time></p>
+  <h3 class="card-title"><a href="{{ link('briefs/' ~ b.slug ~ '/') }}">{{ b.title }}</a></h3>
+</article>
+{% endmacro %}

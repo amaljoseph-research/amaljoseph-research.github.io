@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import article_row, report_card %}
+{% from "macros.html" import article_row, report_card, brief_card %}
 {% block main %}
 <section class="hero">
   <div class="wrap hero-inner">
@@ -24,6 +24,20 @@
     </div>
   </div>
 </section>
+
+{% if briefs %}
+<section class="section section-brief">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Briefs</h2>
+      <a class="more" href="{{ link('briefs/') }}">All briefs</a>
+    </div>
+    <div class="brief-grid">
+      {% for b in briefs[:3] %}{{ brief_card(b, link, root) }}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
 
 <section class="section section-tint">
   <div class="wrap">

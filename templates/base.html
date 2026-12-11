@@ -12,6 +12,7 @@
 <meta property="og:type" content="{{ og_type or 'website' }}">
 <meta property="og:site_name" content="{{ site.title }}">
 {% if canonical %}<meta property="og:url" content="{{ canonical }}">{% endif %}
+{% if og_image and site.url %}<meta property="og:image" content="{{ site.url }}/{{ og_image }}">{% endif %}
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="{{ root }}static/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ root }}feed.xml">
@@ -33,6 +34,7 @@
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav id="site-nav" class="nav" aria-label="Main">
       <a href="{{ link('analysis/') }}"{% if active == 'analysis' %} aria-current="page"{% endif %}>Analysis</a>
+      <a href="{{ link('briefs/') }}"{% if active == 'briefs' %} aria-current="page"{% endif %}>Briefs</a>
       <a href="{{ link('reports/') }}"{% if active == 'reports' %} aria-current="page"{% endif %}>Reports</a>
       <a href="{{ link('about/') }}"{% if active == 'about' %} aria-current="page"{% endif %}>About</a>
       <a href="{{ link('contact/') }}"{% if active == 'contact' %} aria-current="page"{% endif %}>Contact</a>
