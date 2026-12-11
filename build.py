@@ -28,6 +28,7 @@ EXPLICIT_INDEX = "--explicit-index" in sys.argv
 
 config = yaml.safe_load((ROOT / "site.yml").read_text(encoding="utf-8"))
 SITE_URL = str(config.get("url", "")).rstrip("/")
+BUILD_ID = dt.datetime.now().strftime("%Y%m%d%H%M")
 
 env = Environment(
     loader=FileSystemLoader(ROOT / "templates"),
@@ -127,6 +128,7 @@ def write(rel_dir, template, **ctx):
         root=root,
         link=lambda p: link(root, p),
         year=dt.date.today().year,
+        build_id=BUILD_ID,
         canonical=f"{SITE_URL}/{rel_dir}" if SITE_URL else "",
     )
     html_out = env.get_template(template).render(**ctx)
