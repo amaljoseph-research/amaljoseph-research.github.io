@@ -4,7 +4,7 @@ date: 2026-11-19
 linkedin_id: "7529186937794969600"
 topic: "West Asia"
 image: "static/briefs/yemen-red-sea.jpg"
-image_alt: "Infographic: Yemen's war, a timeline, the main actors and why the Red Sea matters"
+image_alt: "Infographic titled Yemen's War: Why Saudi Arabia and the Red Sea Matter. A map of Yemen, Saudi Arabia and the Bab el-Mandeb Strait; a timeline from the 2011 Arab Spring, the Houthi seizure of Sana'a in 2014 and the Saudi-led intervention in 2015 to developments in 2026; the main actors (the Houthis, the Presidential Leadership Council, Saudi Arabia and Iran); and why the conflict matters for the humanitarian crisis, Saudi security, Red Sea trade and regional stability."
 summary: "Why has a conflict inside Yemen become an issue for the entire Middle East and international shipping?"
 ---
 

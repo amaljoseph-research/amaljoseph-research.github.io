@@ -4,7 +4,7 @@ date: 2026-11-27
 linkedin_id: "7532155682977124353"
 topic: "Indo-Pacific"
 image: "static/briefs/china-maritime-pressure.jpg"
-image_alt: "Infographic: China's maritime pressure across the South China Sea, Taiwan Strait and Western Pacific"
+image_alt: "Infographic titled China's Maritime Pressure: South China Sea, Taiwan Strait and Western Pacific. A map of China, Taiwan, the Philippines and Japan with three panels: recurring coast guard and naval confrontations around disputed features in the South China Sea; coast guard patrols, military deployments and pressure east of Taiwan; and the strategic effect of normalising presence, testing responses and complicating regional security. A note says these are separate, overlapping activities, not necessarily one coordinated operation."
 summary: "China's growing maritime presence is becoming an increasingly important security concern across the Indo-Pacific."
 ---
 

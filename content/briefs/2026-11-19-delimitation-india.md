@@ -4,7 +4,7 @@ date: 2026-11-19
 linkedin_id: "7529171552299331584"
 topic: "Governance"
 image: "static/briefs/delimitation-india.jpg"
-image_alt: "Infographic: Delimitation in India, illustrative seat changes and lessons from other democracies"
+image_alt: "Infographic titled Delimitation in India: Equal Votes, Unequal Consequences? It sets out the core dilemma of fair representation without penalising states that stabilised their population; the stakes; an illustrative PRS Legislative Research table (Kerala 20 to 15 seats, Tamil Nadu 39 to 32, Uttar Pradesh 80 to 89, based on 2011 Census figures and not a forecast); lessons from the United Kingdom, Australia and Canada; and a framework of democratic equality, federal equity and representational accessibility."
 summary: "What happens when a state successfully controls population growth, but that very achievement could affect its political representation?"
 ---
 

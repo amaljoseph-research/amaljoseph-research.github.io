@@ -4,7 +4,7 @@ date: 2026-11-26
 linkedin_id: "7531721353868242944"
 topic: "Maritime Security"
 image: "static/briefs/indonesia-sodium-perchlorate.jpg"
-image_alt: "Infographic: 405 tonnes of sodium perchlorate seized from the MV Star Line off Indonesia"
+image_alt: "Infographic titled 405 Tonnes of Sodium Perchlorate Seized: a China-to-Bangladesh cargo shipment intercepted by Indonesia. A route map runs from Lianyungang, China, past Belawan, Indonesia, towards Mongla, Bangladesh. Key facts: MV Star Line intercepted on 7 November 2026; 15 of 36 containers reportedly held sodium perchlorate; millions of unregistered blank 4G SIM cards also found. A note says the importer and intended recipients remain under investigation, and that sodium perchlorate is an oxidising chemical, not missile fuel by itself."
 summary: "A maritime interception in Southeast Asia has raised important questions about regional security, sensitive cargo movements and maritime surveillance."
 ---
 

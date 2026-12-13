@@ -4,7 +4,7 @@ date: 2026-11-20
 linkedin_id: "7529692090834878465"
 topic: "Explainer"
 image: "static/briefs/apec-explained.jpg"
-image_alt: "Infographic: APEC explained, its 21 member economies, functions and India's position"
+image_alt: "Infographic titled APEC Explained: Asia-Pacific Economic Cooperation. It lists the 21 member economies; key facts (established 1989, 21 economies, an economic forum rather than a military alliance, decisions by consensus with voluntary commitments); APEC's three areas of work (trade and investment, economic cooperation, innovation and sustainability); the 2026 summit in Shenzhen on 18 to 19 November; and India's position as a non-member with strong interests in the region."
 summary: "When world leaders meet at an international summit, the headlines often focus on the personalities. But understanding the organisation behind the meeting is just as important."
 ---
 
