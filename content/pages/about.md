@@ -10,8 +10,6 @@ Amal Joseph is an independent policy and strategic affairs analyst. His work cov
 
 He holds an M.A. in Defence and Strategic Studies from Voorhees College, Vellore (Thiruvalluvar University), where he graduated as a University Rank Holder (4th rank). His academic and research roots are in defence studies and cybersecurity, including work on cyber terrorism and the evolution of drone warfare.
 
-He completed a Public Policy and Governance Internship with the Politika & Consilium Research Institute in 2026.
-
 ## Approach
 
 Every report and article on this site was researched and written independently, working from credible secondary sources and attributing contested claims to their sources.
